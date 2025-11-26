@@ -19,9 +19,6 @@ class AdditiveCalculatorGUI:
         self.add_button = tk.Button(root, text="Add Number", width=20,bg="blue",fg="white", command=self.add_number)
         self.add_button.pack(pady=5)
 
-        """self.sub_button = tk.Button(root, text="sub Number", width=20,bg="blue",fg="white", command=self.sub_number)
-        self.sub_button.pack(pady=5)"""
-
         #button which triggers the reset function to reset all values and initialize them to default
         self.reset_button = tk.Button(root, text="Reset", width=20,bg="red",fg="white",command=self.reset_engine)
         self.reset_button.pack(pady=5)
@@ -49,18 +46,6 @@ class AdditiveCalculatorGUI:
             messagebox.showerror("Invalid Input", "Provide a valid numeric payload.")
         else:
             self.display_result(self.accumulator)
-    #scalable by creating methods and GUI Elements for other operations
-    """def sub_number(self):
-        user_input = self.entry.get()
-
-        try:
-            value = float(user_input)
-            self.accumulator -= value
-            self.entry.delete(0, tk.END)
-        except ValueError:
-            messagebox.showerror("Invalid Input", "Provide a valid numeric payload.")
-        else:
-            self.display_result(self.accumulator)"""
 
     #Method for values resetting
     def reset_engine(self):
@@ -73,3 +58,4 @@ class AdditiveCalculatorGUI:
 root = tk.Tk() #creating the tkinter object
 app = AdditiveCalculatorGUI(root) #creating the app obj
 root.mainloop() #starting the mainloop (running the GUI App)
+
